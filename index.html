@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <script>
-// 記帳網站本體在 Google Apps Script，只有本人的 Google 帳號打得開
+// 記帳網站本體在 Google Apps Script，要輸入密碼才能讀寫資料
 const APP='https://script.google.com/macros/s/AKfycbze9o7qpSipFczP99Yqd0OQIYZhDI7fNSsKAzmxFMouib3S-mOvpwkItJXNxEJTISwqjA/exec';
 // 第一次打開先顯示說明，並把網址換成 ?go；從桌面圖示打開時就直接進入記帳
 if(location.search==='?go')location.replace(APP);
@@ -39,7 +39,7 @@ p{color:var(--mute);font-size:17px;margin:14px 0 0}
 <section>
 <h2>放到 iPhone 桌面</h2>
 <ol><li>用 Safari 打開這一頁</li><li>按「分享」→「加入主畫面」</li><li>之後點桌面圖示就會直接進入記帳</li></ol>
-<p>需要登入自己的 Google 帳號才能使用。</p>
+<p>第一次打開要輸入密碼，不需登入 Google。</p>
 </section>
 </main>
 <script>document.getElementById('go').href=APP</script>
