@@ -6,14 +6,15 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="隨手記帳">
 <title>隨手記帳</title>
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://1123junlin.github.io/ledger/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <script>
 // 記帳網站本體在 Google Apps Script，要輸入密碼才能讀寫資料
 const APP='https://script.google.com/macros/s/AKfycbze9o7qpSipFczP99Yqd0OQIYZhDI7fNSsKAzmxFMouib3S-mOvpwkItJXNxEJTISwqjA/exec';
-// 第一次打開先顯示說明，並把網址換成 ?go；從桌面圖示打開時就直接進入記帳
-if(location.search==='?go')location.replace(APP);
-else history.replaceState(null,'','?go');
+// 按過「開始記帳」或從桌面圖示打開，就直接進入；網址加 ?add 一定會停在這一頁，用來加到桌面
+let seen=false;try{seen=!!localStorage.getItem('ledgerGo')}catch(e){}
+if(location.search==='?add')history.replaceState(null,'',location.pathname);
+else if(location.search==='?go'||navigator.standalone||seen)location.replace(APP);
 </script>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#17171a;--mute:#5c5c66;--soft:#f3f3f6}
@@ -42,6 +43,6 @@ p{color:var(--mute);font-size:17px;margin:14px 0 0}
 <p>第一次打開要輸入密碼，不需登入 Google。</p>
 </section>
 </main>
-<script>document.getElementById('go').href=APP</script>
+<script>{const g=document.getElementById('go');g.href=APP;g.onclick=()=>{try{localStorage.setItem('ledgerGo','1')}catch(e){}}}</script>
 </body>
 </html>
